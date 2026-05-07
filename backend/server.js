@@ -3,11 +3,13 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 
 const connectDB = require("./src/config/db");
+const scrapeHackerNews = require("./src/services/scraperService");
 const routes = require("./src/routes");
 
 dotenv.config();
 
 connectDB();
+scrapeHackerNews();
 
 const app = express();
 
