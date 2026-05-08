@@ -14,11 +14,23 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData, token) => {
-    localStorage.setItem("user", JSON.stringify(userData));
+    localStorage.setItem(
+      "user",
+      JSON.stringify(userData)
+    );
 
     localStorage.setItem("token", token);
 
     setUser(userData);
+  };
+
+  const updateUser = (updatedUser) => {
+    localStorage.setItem(
+      "user",
+      JSON.stringify(updatedUser)
+    );
+
+    setUser(updatedUser);
   };
 
   const logout = () => {
@@ -35,6 +47,7 @@ export const AuthProvider = ({ children }) => {
         user,
         login,
         logout,
+        updateUser,
       }}
     >
       {children}
